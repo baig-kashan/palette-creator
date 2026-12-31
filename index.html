@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./assets/color-wheel.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <title>Palette Maker</title>
+</head>
+<body>
+    <h1>Palette Maker</h1>
+    <p>Make a palette using the color picker and a preset (or make your own!)</p>
+
+    <div>
+        <select id="paletteSelect">
+            <optgroup label="Palettes">
+                <option value=0> random </option>
+                <option value=1> complementary </option>
+                <option value=2> split-complementary </option>
+                <option value=3> triadic </option>
+                <option value=4> tetradic </option>
+                <option value=5> analogous </option>
+                <option value=6> monochromatic </option>
+                <option value=7> golden-ratio </option>
+            </optgroup>
+        </select>
+        <input id="colorInput" type="color"></input>
+        <button id="createButton">Create Palette!</button>
+        <button id="downloadButton", onclick="downloadCSS()">Download CSS</button>
+    </div>
+
+    <div id="colors"></div>
+
+    
+</body>
+</html>
