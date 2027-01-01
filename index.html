@@ -10,9 +10,10 @@
 </head>
 <body>
     <h1>Palette Maker</h1>
-    <p>Make a palette using the color picker and a preset (or make your own!)</p>
+    <p>Make a palette using the color picker and a preset!</p>
 
     <div>
+        <input id="colorInput" type="color" value="#ff0000"></input>
         <select id="paletteSelect">
             <optgroup label="Palettes">
                 <option value=0> random </option>
@@ -22,12 +23,11 @@
                 <option value=4> tetradic </option>
                 <option value=5> analogous </option>
                 <option value=6> monochromatic </option>
-                <option value=7> golden-ratio </option>
+                <option value=7> basic-palette </option>
             </optgroup>
         </select>
-        <input id="colorInput" type="color"></input>
         <button id="createButton">Create Palette!</button>
-        <button id="downloadButton", onclick="downloadCSS()">Download CSS</button>
+        <button id="copyButton">Copy CSS</button>
     </div>
 
     <div id="colors"></div>
