@@ -1,18 +1,47 @@
 :root {
-	--primary: #00ff88;
-	--accent: #ffece5;
-	--light: #bce1d0;
-	--dark: #006134;
+	--primary: #4300e0;
+	--accent: #e5ffe6;
+	--light: #c7bce1;
+	--dark: #1a0056;
 }
 
 body, html {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    text-align: center;
     background-color: var(--light);
     color: var(--dark);
 }
 
-button, select, input {
+button, select {
     background-color: var(--primary);
-    color: var(--dark);
+    color: var(--accent);
     border: 10px solid var(--primary);
     border-radius: 5px;
+}
+
+input[type="color"] {
+    width: 5cqw;
+    background-color: var(--primary);
+    color: var(--accent);
+    border: 0px solid var(--primary);
+}
+
+div {
+    margin: 0 20%;
+    h2 {
+        padding: 5%;
+        border-radius: 20px;
+        font-size: 2cqw;
+    }
+}
+
+h2:active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--dark);    
+}
+button:active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--dark);
 }
