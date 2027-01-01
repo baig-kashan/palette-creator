@@ -9,11 +9,13 @@
     <title>Palette Maker</title>
 </head>
 <body>
-    <h1>Palette Maker</h1>
-    <p>Make a palette using the color picker and a preset!</p>
 
     <div>
-        <input id="colorInput" type="color" value="#ff0000"></input>
+    <h1>Palette Maker</h1>
+    <p>Make a palette using the color picker and a preset!</p>
+    </div>
+
+    <div>
         <select id="paletteSelect">
             <optgroup label="Palettes">
                 <option value=0> random </option>
@@ -28,10 +30,10 @@
         </select>
         <button id="createButton">Create Palette!</button>
         <button id="copyButton">Copy CSS</button>
+        <input id="colorInput" type="color" value="#ff0000"></input>
     </div>
 
     <div id="colors"></div>
-
     
 </body>
 </html>
