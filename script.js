@@ -17,7 +17,6 @@ paletteSelect.addEventListener("input", (event) => {
 
 copyButton.addEventListener("click", (event) => {
   copyCSS(currentPalette);
-  window.alert("copied!");
 });
 
 createButton.addEventListener("click", () => {
@@ -85,7 +84,7 @@ function hslToHex(hsl) {
   return rgbToHex(...rgb);
 }
 
-// Random Color Function
+// Misc Functions
 function random_color() {
   let hex = "#";
   const digits = [
@@ -173,9 +172,15 @@ function paletteToHTML(palette) {
   palette.forEach((color_) => {
     let element = document.createElement("h2");
     let hsl = hexToHsl(color_);
-    element.innerHTML = `HEX: ${color_} | RGB: ${hexToRgb(color_).join(", ")} | HSL: ${Math.round(hsl[0])}°, ${Math.round(hsl[1] * 100)}%, ${Math.round(hsl[2] * 100)}%`;
+    const html_ = `HEX: ${color_} <br> RGB: ${hexToRgb(color_).join(", ")} <br> HSL: ${Math.round(hsl[0])}°, ${Math.round(hsl[1] * 100)}%, ${Math.round(hsl[2] * 100)}%`;
+    element.innerHTML = html_;
     element.style.backgroundColor = color_;
     element.style.color = match_shade(color_);
+    element.addEventListener('click', (e) => {
+      navigator.clipboard.writeText(color_);
+      element.innerHTML = html_ + "<br>Copied!";
+      let interval = setInterval(function () {element.innerHTML = html_; clearInterval(interval)}, 3000);
+    } )
     container.append(element);
   });
   return palette; // returns hex
@@ -201,6 +206,8 @@ function createCSS() {
 function copyCSS() {
   navigator.clipboard.writeText(createCSS());
 }
+
+function clamp(value, max_, min_){return Math.max(min_, Math.min(value, max_))}
 
 // palette presets
 
@@ -311,14 +318,12 @@ function p_Monochromatic(hex) {
   return paletteToHTML(palette);
 }
 
-function clamp(value, max_, min_){return Math.max(min_, Math.min(value, max_))}
-
 // 8 - Basic
 function p_Basic(hex) {
   let base = hexToHsl(hex);
-  let accent = [((base[0]-137.5)+360)%360, base[1], 0.95];
-  let light = [base[0], clamp(base[1]-0.618, 1, 0), 0.81];
-  let dark = [base[0], base[1], base[2]*0.382];
+  let accent = [((base[0]-137.5)+360)%360, base[1], base[2]];
+  let light = [base[0], base[1]*0.5, clamp(base[2]*1.5, 1, 0)];
+  let dark = [base[0], clamp(base[1]*1.5, 1, 0), base[2]*0.5];
 
   let palette = [base, accent, light, dark].map(color => hslToHex(color));
   return paletteToHTML(palette);
