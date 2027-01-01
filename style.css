@@ -1,14 +1,18 @@
 :root {
-    --primary-color: rgb(0, 0, 255);
-    --accent-color: rgb(255, 255, 0);
-    --dark-color:  rgb(0, 0, 127);
-    --light-color: rgb(127, 127, 255);
+	--primary: #00ff88;
+	--accent: #ffece5;
+	--light: #bce1d0;
+	--dark: #006134;
 }
 
 body, html {
-    background-color: var(--light-color);
+    background-color: var(--light);
+    color: var(--dark);
 }
 
-div {
-    border: 2px solid black;
+button, select, input {
+    background-color: var(--primary);
+    color: var(--dark);
+    border: 10px solid var(--primary);
+    border-radius: 5px;
 }
