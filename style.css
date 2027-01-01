@@ -1,18 +1,20 @@
 :root {
-	--primary: #4300e0;
-	--accent: #e5ffe6;
-	--light: #c7bce1;
-	--dark: #1a0056;
+    --primary: #4300e0;
+    --accent: #e5ffe6;
+    --light: #c7bce1;
+    --dark: #1a0056;
 }
 
-body, html {
+body,
+html {
     font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
     text-align: center;
     background-color: var(--light);
     color: var(--dark);
 }
 
-button, select {
+button,
+select {
     background-color: var(--primary);
     color: var(--accent);
     border: 10px solid var(--primary);
@@ -28,6 +30,7 @@ input[type="color"] {
 
 div {
     margin: 0 20%;
+
     h2 {
         padding: 5%;
         border-radius: 20px;
@@ -38,8 +41,9 @@ div {
 h2:active {
     background-color: var(--accent);
     border-color: var(--accent);
-    color: var(--dark);    
+    color: var(--dark);
 }
+
 button:active {
     background-color: var(--accent);
     border-color: var(--accent);
